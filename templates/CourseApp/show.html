@@ -1,0 +1,177 @@
+{% extends 'base.html' %}
+
+{% block title %}
+<title>Show Courses</title>
+{% endblock %}
+
+{% block content %}
+
+<style>
+    .course-container {
+        max-width: 1200px;
+        margin: 50px auto;
+        padding: 40px;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(15px);
+        border-radius: 25px;
+        box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+        color: white;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    .course-title {
+        text-align: center;
+        font-size: 55px;
+        font-weight: bold;
+        margin-bottom: 35px;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 20px;
+    }
+
+    .table thead {
+        background: linear-gradient(45deg, #ff512f, #dd2476);
+    }
+
+    .table th {
+        padding: 18px;
+        font-size: 20px;
+        text-align: center;
+        color: blue;
+    }
+
+    .table td {
+        padding: 15px;
+        text-align: center;
+        font-size: 18px;
+        background: rgba(255,255,255,0.12);
+        color: black;
+        transition: 0.3s;
+    }
+
+    .table tbody tr:hover td {
+        background: rgba(255,255,255,0.22);
+        transform: scale(1.01);
+    }
+
+    .btn-custom {
+        padding: 8px 18px;
+        border-radius: 20px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .btn-update {
+        background-color: #ffc107;
+        color: black;
+    }
+
+    .btn-update:hover {
+        background-color: #ffca2c;
+        color: black;
+    }
+
+    .btn-delete {
+        background-color: #dc3545;
+        color: white;
+    }
+
+    .btn-delete:hover {
+        background-color: #bb2d3b;
+    }
+
+    .add-btn {
+        display: block;
+        width: fit-content;
+        margin: 30px auto 0;
+        padding: 12px 25px;
+        border-radius: 30px;
+        background: white;
+        color: #6a11cb;
+        text-decoration: none;
+        font-size: 20px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .add-btn:hover {
+        background: #ffd700;
+        color: black;
+    }
+
+    .empty-msg {
+        text-align: center;
+        font-size: 24px;
+        padding: 20px;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(25px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="course-container">
+    <h1 class="course-title">📚 Course Details</h1>
+
+    {% if course_obj %}
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Course ID</th>
+                    <th>Course Name</th>
+                    <th>Course Fees</th>
+                    <th>Update</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for obj in course_obj %}
+                <tr>
+                    <td>{{ obj.id }}</td>
+                    <td>{{ obj.course_id }}</td>
+                    <td>{{ obj.courseName }}</td>
+                    <td>₹{{ obj.fees }}</td>
+
+                    <td>
+                       <a href="/update/{{ obj.id }}/" class="btn-custom btn-update">Update</a>
+
+                    </td>
+
+                    <td>
+                        <a href="/delete/{{ obj.id }}/" class="btn-custom btn-delete">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    {% else %}
+        <div class="empty-msg">
+            No course records found.
+        </div>
+    {% endif %}
+
+    <a href="/add/" class="add-btn">➕ Add New Course</a>
+</div>
+
+{% endblock %}

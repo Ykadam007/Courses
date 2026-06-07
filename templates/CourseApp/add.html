@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block title %}
+<title>Apply Form</title>
+{% endblock %}
+
+{% block content %}
+
+<style>
+    .show-page {
+        max-width: 900px;
+        margin: 60px auto;
+        padding: 40px;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(15px);
+        border-radius: 25px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        color: white;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    .show-title {
+        text-align: center;
+        font-size: 50px;
+        font-weight: bold;
+        margin-bottom: 30px;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .form-box {
+        background: rgba(255,255,255,0.12);
+        padding: 30px;
+        border-radius: 20px;
+    }
+
+    .form-box p {
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+
+    .form-box input,
+    .form-box select,
+    .form-box textarea {
+        width: 100%;
+        padding: 12px;
+        border-radius: 12px;
+        border: none;
+        outline: none;
+        margin-top: 8px;
+        font-size: 16px;
+    }
+
+    .btn-custom {
+        display: block;
+        width: 220px;
+        margin: 30px auto 0;
+        padding: 12px;
+        border: none;
+        border-radius: 30px;
+        background: white;
+        color: #6a11cb;
+        font-size: 20px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .btn-custom:hover {
+        background: #ffd700;
+        color: black;
+        transform: translateY(-3px);
+    }
+
+    .home-btn {
+        display: block;
+        width: fit-content;
+        margin: 20px auto 0;
+        color: white;
+        text-decoration: none;
+        font-size: 18px;
+        transition: 0.3s;
+    }
+
+    .home-btn:hover {
+        color: #ffd700;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(25px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="show-page">
+    <h1 class="show-title">📋 Show List</h1>
+
+    <div class="form-box">
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit" class="btn-custom">Submit</button>
+        </form>
+    </div>
+
+    <a href="/home/" class="home-btn">🏠 Back to Home</a>
+</div>
+
+{% endblock %}
